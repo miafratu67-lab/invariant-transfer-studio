@@ -1,0 +1,21 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Invariant Transfer Studio</title><style>/* CSS */</style></head><body>
+<header class="wrap"><nav><a href="#top" class="brand">Invariant Transfer Studio</a><a href="#method">How it works</a></nav></header>
+<main id="top" class="wrap">
+<section class="intro"><span class="badge">Scientific machine learning</span><h1>Invariant Transfer Studio</h1><p>Learn the dynamics of a damped oscillator from small swings. Then flip its starting position, increase its amplitude, and see which models still predict its motion.</p></section>
+<div class="layout"><div class="stack">
+<figure class="panel">
+<figcaption><h2>Unseen trajectory</h2><span class="note">Displacement vs. time</span></figcaption>
+<div class="legend" id="legend"></div><canvas id="rollout" role="img" aria-label="True and predicted displacement after an initial condition shift"></canvas>
+</figure>
+<section class="panel"><h2>Learned sparse equation</h2><p class="equation" id="equation"></p><p id="truth" class="note"></p></section>
+<section class="panel"><h2>Generalisation errors</h2><div class="table-wrap"><table>
+<thead><tr><th>Model</th><th>In-range acceleration RMSE</th><th>Shifted acceleration RMSE</th><th>Shifted rollout RMSE</th></tr></thead>
+<tbody id="results"></tbody></table></div></section>
+</div><aside class="panel"><h2>Experiment settings</h2><div id="settings" class="ranges"></div><p class="note" id="status" role="status"></p>
+<div class="actions"><button id="run" type="button">Train models</button><button id="reset" class="secondary" type="button">Reset</button></div>
+<button id="export" class="secondary" type="button">Export trajectories CSV</button>
+</aside></div>
+<section class="details" id="method"><div class="panel"><h2>Train, select, test</h2><p>Fit a clock-only shortcut, dense ridge regression, and a sparse equation. The sparse search scores candidate terms on separate validation trajectories with a complexity penalty. Both test sets are held out by trajectory. The shifted test changes initial conditions while keeping the governing equation fixed.</p></div>
+<div class="panel"><h2>Read the error</h2><p>Acceleration error uses true states at each step. Rollout error uses each model’s own predicted states and exposes accumulated mistakes. Data are synthetic with configurable noise on training and validation targets. The candidate library makes recovery possible by including the true terms. <a href="https://doi.org/10.1073/pnas.1517384113">Sparse dynamical model reference</a></p></div></section>
+</main><footer class="wrap note">Fieldwork Science Labs</footer><script>/* JS */</script></body></html>
